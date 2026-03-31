@@ -1,0 +1,17 @@
+myenv/
+.venv/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.env
+
+.vscode/
+.idea/
+
+Thumbs.db
+.DS_Store
+
+word_level_Sign_language/dataset.csv

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Sign Language Translator</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #161616;
+        }
+
+        nav {
+            height: 64px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .logo i {
+            color: #0f62fe;
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #0f62fe;
+        }
+
+        .nav-button {
+            background: #0f62fe;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: #fff;
+            padding: 65px 7%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero small {
+            color: #0f62fe;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 18px 0;
+        }
+
+        .hero h1 span {
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: #555;
+            max-width: 520px;
+            line-height: 1.6;
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .hero-buttons a {
+            text-decoration: none;
+            padding: 13px 20px;
+            font-size: 14px;
+        }
+
+        .primary {
+            background: #0f62fe;
+            color: #fff;
+        }
+
+        .secondary {
+            border: 1px solid #0f62fe;
+            color: #0f62fe;
+        }
+
+        .primary:hover {
+            background: #0353e9;
+        }
+
+        .secondary:hover {
+            background: #edf5ff;
+        }
+
+        .hero-image {
+            background: #e8edf3;
+            padding: 18px;
+            border-left: 5px solid #0f62fe;
+        }
+
+        .hero-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .section {
+            padding: 60px 7%;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+        }
+
+        .section-title small {
+            color: #0f62fe;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            font-weight: 400;
+            margin-top: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid #ccc;
+            border-left: 1px solid #ccc;
+        }
+
+        .card {
+            background: #fff;
+            padding: 28px;
+            min-height: 270px;
+            border-right: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .card:hover {
+            background: #edf5ff;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            background: #e5e5e5;
+            color: #0f62fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            font-size: 18px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .card a {
+            color: #0f62fe;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .card a i {
+            margin-left: 7px;
+        }
+
+        footer {
+            background: #161616;
+            color: #aaa;
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 50px 6%;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .hero-image {
+                margin-top: 10px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 50px 6%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-button {
+                padding: 9px 12px;
+            }
+
+            .hero {
+                padding: 40px 5%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons a {
+                text-align: center;
+            }
+
+            .section {
+                padding: 40px 5%;
+            }
+
+            .section-title h2 {
+                font-size: 29px;
+            }
+
+            footer {
+                padding: 22px 5%;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <i class="fa-solid fa-hands"></i>
+        <span>ISL Translator</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#services">Services</a>
+    </div>
+
+    <a href="/sign2text" class="nav-button">Get Started</a>
+</nav>
+
+<section class="hero">
+
+    <div>
+        <small>INDIAN SIGN LANGUAGE TRANSLATOR</small>
+
+        <h1>
+            Communication<br>
+            <span>without barriers.</span>
+        </h1>
+
+        <p>
+            Translate Indian Sign Language into text and text into
+            sign language using a simple, accessible translation platform.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/sign2text" class="primary">
+                Sign to Text
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="/text2sign" class="secondary">
+                Text to Sign
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="/static/images/allGestures.png"
+             alt="Indian Sign Language gestures">
+    </div>
+
+</section>
+
+<section class="section" id="services">
+
+    <div class="section-title">
+        <small>TRANSLATION SERVICES</small>
+        <h2>Choose a translation method</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fa-solid fa-language"></i>
+            </div>
+
+            <h3>Text to Sign</h3>
+
+            <p>
+                Convert written text into Indian Sign Language
+                for visual communication.
+            </p>
+
+            <a href="/text2sign">
+                Start
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fa-solid fa-camera"></i>
+            </div>
+
+            <h3>Sign to Text</h3>
+
+            <p>
+                Use your camera to recognize hand gestures
+                and convert them into text.
+            </p>
+
+            <a href="/sign2text">
+                Start
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+            <h3>Word Sign Detection</h3>
+
+            <p>
+                Detect sign-language words in real time
+                using AI-based gesture recognition.
+            </p>
+
+            <a href="/wordsign">
+                Start
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <strong>ISL Translator</strong>
+    <span>Indian Sign Language Translation Platform</span>
+</footer>
+
+</body>
+</html>

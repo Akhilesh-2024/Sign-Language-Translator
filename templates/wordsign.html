@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Word Sign Detection | ISL Translator</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #161616;
+        }
+
+        nav {
+            height: 64px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .logo i {
+            color: #0f62fe;
+            font-size: 22px;
+        }
+
+        .home-link {
+            color: #0f62fe;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 55px 25px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading small {
+            color: #0f62fe;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+            font-weight: 400;
+            margin: 12px 0;
+        }
+
+        .heading p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .workspace {
+            background: #fff;
+            border: 1px solid #d0d0d0;
+        }
+
+        .camera-section {
+            background: #161616;
+            padding: 25px;
+        }
+
+        .camera {
+            width: 100%;
+            max-height: 600px;
+            display: block;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .instruction {
+            color: #c6c6c6;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .result {
+            border-top: 5px solid #0f62fe;
+            padding: 25px;
+        }
+
+        .result-title {
+            color: #0f62fe;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        #output {
+            font-size: 24px;
+            font-weight: 600;
+            color: #161616;
+        }
+
+        .actions {
+            border-top: 1px solid #ddd;
+            padding: 18px 25px;
+        }
+
+        .back {
+            color: #0f62fe;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back i {
+            margin-right: 7px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #161616;
+            color: #aaa;
+            padding: 25px 7%;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 800px) {
+            .page {
+                padding: 45px 20px;
+            }
+
+            .heading h1 {
+                font-size: 36px;
+            }
+
+            .camera-section {
+                padding: 20px;
+            }
+
+            .result {
+                padding: 20px;
+            }
+
+            .actions {
+                padding: 18px 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .page {
+                padding: 35px 15px;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+            .heading p {
+                font-size: 14px;
+            }
+
+            #output {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <i class="fa-solid fa-microchip"></i>
+        <span>ISL Translator</span>
+    </div>
+
+    <a href="/" class="home-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Home
+    </a>
+</nav>
+
+<main class="page">
+
+    <div class="heading">
+        <small>REAL-TIME SIGN RECOGNITION</small>
+        <h1>Word Sign Detection</h1>
+        <p>Show a sign to the camera and let the system detect the word.</p>
+    </div>
+
+    <div class="workspace">
+
+        <div class="camera-section">
+
+            <img
+                src="{{ url_for('word_video_feed') }}"
+                class="camera"
+                alt="Live word sign detection feed"
+            >
+
+            <div class="instruction">
+                Keep your hand clearly visible inside the camera frame.
+            </div>
+
+        </div>
+
+        <div class="result">
+
+            <div class="result-title">
+                DETECTED WORD
+            </div>
+
+            <div id="output">
+                Live detection running...
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="/" class="back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <strong>ISL Translator</strong>
+    · Indian Sign Language Translation Platform
+</footer>
+
+</body>
+</html>

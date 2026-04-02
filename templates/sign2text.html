@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign to Text | ISL Translator</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #161616;
+        }
+
+        nav {
+            height: 64px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .logo i {
+            color: #0f62fe;
+            font-size: 22px;
+        }
+
+        .home-link {
+            color: #0f62fe;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 55px 25px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading small {
+            color: #0f62fe;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+            font-weight: 400;
+            margin: 12px 0;
+        }
+
+        .heading p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .workspace {
+            background: #fff;
+            border: 1px solid #d0d0d0;
+        }
+
+        .camera-section {
+            padding: 25px;
+            background: #161616;
+        }
+
+        .camera {
+            width: 100%;
+            max-height: 560px;
+            object-fit: contain;
+            display: block;
+            background: #000;
+        }
+
+        .instruction {
+            color: #c6c6c6;
+            font-size: 14px;
+            padding-top: 18px;
+        }
+
+        .result {
+            padding: 25px;
+            border-top: 5px solid #0f62fe;
+        }
+
+        .result-title {
+            color: #0f62fe;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .sample {
+            padding: 25px;
+            border-top: 1px solid #ddd;
+        }
+
+        .sample h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .sample p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .sample img {
+            width: 100%;
+            max-width: 500px;
+            display: block;
+        }
+
+        .actions {
+            padding: 20px 25px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back {
+            color: #0f62fe;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back i {
+            margin-right: 7px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .status {
+            color: #525252;
+            font-size: 13px;
+        }
+
+        .status i {
+            color: #24a148;
+            margin-right: 6px;
+        }
+
+        footer {
+            background: #161616;
+            color: #aaa;
+            padding: 25px 7%;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .page {
+                padding: 45px 20px;
+            }
+
+            .heading h1 {
+                font-size: 36px;
+            }
+
+            .camera-section,
+            .result,
+            .sample {
+                padding: 20px;
+            }
+
+            .actions {
+                padding: 18px 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .page {
+                padding: 35px 15px;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+            .heading p {
+                font-size: 14px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .result-text {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <i class="fa-solid fa-hands"></i>
+        <span>ISL Translator</span>
+    </div>
+
+    <a href="/" class="home-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Home
+    </a>
+</nav>
+
+<main class="page">
+
+    <div class="heading">
+        <small>SIGN LANGUAGE TRANSLATION</small>
+        <h1>Sign to Text</h1>
+        <p>Show an Indian Sign Language gesture to the camera.</p>
+    </div>
+
+    <div class="workspace">
+
+        <div class="camera-section">
+            <img src="{{ url_for('video_feed') }}"
+                 class="camera"
+                 alt="Live sign language camera feed">
+
+            <div class="instruction">
+                Keep your hand clearly visible inside the camera frame.
+            </div>
+        </div>
+
+        <div class="result">
+            <div class="result-title">DETECTED SIGN</div>
+
+            <div class="result-text">
+                Waiting for gesture...
+            </div>
+        </div>
+
+        <div class="sample">
+            <h3>Gesture Reference</h3>
+
+            <p>
+                Use the reference below to see the supported hand signs.
+            </p>
+
+            <img src="/static/images/allGestures.png"
+                 alt="Indian Sign Language gesture reference">
+        </div>
+
+        <div class="actions">
+
+            <a href="/" class="back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+
+            <div class="status">
+                <i class="fa-solid fa-circle"></i>
+                Camera feed active
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    ISL Translator · Indian Sign Language Translation Platform
+</footer>
+
+</body>
+</html>
